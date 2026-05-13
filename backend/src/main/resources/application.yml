@@ -1,0 +1,38 @@
+# Spring Boot configuration for the warehouse backend microservice.
+spring:
+  application:
+    name: warehouse-service
+  datasource:
+    # Docker Compose injects these environment variables for PostgreSQL.
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/warehouse}
+    username: ${SPRING_DATASOURCE_USERNAME:warehouse}
+    password: ${SPRING_DATASOURCE_PASSWORD:warehouse}
+  jpa:
+    # For learning projects, update keeps schema setup simple. Use migrations in production.
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  cors:
+    # Frontend origin allowed during local development outside Docker.
+    allowed-origin: ${APP_CORS_ALLOWED_ORIGIN:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true

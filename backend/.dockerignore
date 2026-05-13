@@ -1,0 +1,4 @@
+# Exclude build and editor artifacts from Docker build context.
+target
+.git
+.gitignore
